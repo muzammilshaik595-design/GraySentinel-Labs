@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Persistence Investigation Lab</title>
+
+<style>
+
+body{
+background:black;
+color:#00ff99;
+font-family:Consolas;
+padding:30px;
+}
+
+h1{
+text-align:center;
+color:#00ffcc;
+}
+
+pre{
+background:#111;
+padding:20px;
+border:1px solid #00ff99;
+border-radius:10px;
+}
+
+input{
+width:300px;
+padding:10px;
+margin-bottom:15px;
+
+background:black;
+color:#00ff99;
+
+border:1px solid #00ff99;
+}
+
+button{
+padding:10px 20px;
+
+background:black;
+color:#00ff99;
+
+border:1px solid #00ff99;
+}
+
+button:hover{
+background:#00ff99;
+color:black;
+}
+
+.flag{
+color:yellow;
+font-size:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>⏰ Scheduled Task Persistence Lab</h1>
+
+<pre>{{ task }}</pre>
+
+<form method="POST">
+
+<p>1. Which Event ID detects task creation?</p>
+<input type="text" name="q1">
+
+<p>2. What trigger is configured?</p>
+<input type="text" name="q2">
+
+<p>3. Is updater.exe malicious?</p>
+<input type="text" name="q3">
+
+<p>4. What containment action should be taken?</p>
+<input type="text" name="q4">
+
+<p>5. What should analyst hunt for?</p>
+<input type="text" name="q5">
+
+<br>
+
+<button type="submit">
+Submit Answers
+</button>
+
+</form>
+
+{% for result in results %}
+<p>{{ result }}</p>
+{% endfor %}
+
+<h2 class="flag">{{ final_flag }}</h2>
+
+<button onclick="showHint()">
+Hint
+</button>
+
+<p id="hint"></p>
+
+<script>
+
+function showHint(){
+
+document.getElementById("hint").innerHTML =
+"Look at Event ID 4698, hourly trigger, and malicious updater.exe";
+
+}
+
+</script>
+
+</body>
+</html>

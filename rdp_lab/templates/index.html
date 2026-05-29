@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>RDP Investigation Lab</title>
+
+<style>
+
+body{
+    background:black;
+    color:#00ff99;
+    font-family:Consolas;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    color:#00ffcc;
+    text-shadow:0 0 15px #00ffcc;
+}
+
+pre{
+    background:#111;
+    border:1px solid #00ff99;
+    padding:20px;
+    border-radius:10px;
+}
+
+input{
+    width:300px;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+
+    background:black;
+    color:#00ff99;
+
+    border:1px solid #00ff99;
+    border-radius:8px;
+}
+
+button{
+
+    background:black;
+    color:#00ff99;
+
+    border:1px solid #00ff99;
+
+    padding:10px 20px;
+
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+
+    background:#00ff99;
+    color:black;
+}
+
+.result-box{
+
+    margin-top:20px;
+
+    border:1px solid #00ff99;
+    padding:20px;
+    border-radius:10px;
+}
+
+.flag{
+
+    color:yellow;
+    font-size:30px;
+}
+
+.timeline{
+
+    border-left:3px solid #00ff99;
+    padding-left:15px;
+    margin-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🖥️ RDP Lateral Movement Investigation</h1>
+
+<div class="timeline">
+
+<p>03:00 AM → Administrator login</p>
+<p>03:01 AM → RDP session established</p>
+<p>03:03 AM → Scheduled task created</p>
+
+</div>
+
+<pre>{{ log }}</pre>
+
+<form method="POST">
+
+<p>1. Which logon type indicates RDP?</p>
+<input type="text" name="q1">
+
+<p>2. Which workstation is suspicious?</p>
+<input type="text" name="q2">
+
+<p>3. What unusual login time is observed?</p>
+<input type="text" name="q3">
+
+<p>4. What happened after login?</p>
+<input type="text" name="q4">
+
+<p>5. What containment action should be taken?</p>
+<input type="text" name="q5">
+
+<br>
+
+<button type="submit">Submit Answers</button>
+
+</form>
+
+<div class="result-box">
+
+<h2>Results</h2>
+
+{% for result in results %}
+<p>{{ result }}</p>
+{% endfor %}
+
+<h2 class="flag">{{ final_flag }}</h2>
+
+</div>
+
+<button onclick="showHint()">Hint</button>
+
+<p id="hint"></p>
+
+<script>
+
+function showHint(){
+
+document.getElementById("hint").innerHTML =
+"Look for Logon Type, unusual workstation, odd login time and containment action.";
+
+}
+
+</script>
+
+</body>
+</html>

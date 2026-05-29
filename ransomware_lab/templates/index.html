@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Ransomware Response Lab</title>
+
+<style>
+
+body {
+    background-color: #0f172a;
+    color: white;
+    font-family: Arial;
+    padding: 30px;
+}
+
+h1 {
+    color: #00ffcc;
+    text-shadow: 0px 0px 15px #00ffcc;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+
+from {
+    text-shadow: 0px 0px 10px #00ffcc;
+}
+
+to {
+    text-shadow: 0px 0px 25px #00ffcc;
+}
+
+}
+
+pre {
+    background-color: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    color: #00ff99;
+}
+
+input {
+    width: 300px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+button {
+
+    background-color: #00ffcc;
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover {
+
+    background-color: #00ccaa;
+    transform: scale(1.1);
+
+}
+
+.result-box {
+
+    background-color: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+
+}
+
+.flag {
+
+    color: yellow;
+    font-size: 25px;
+    animation: blink 1s infinite;
+
+}
+
+@keyframes blink {
+
+50% {
+opacity: 0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>💀 Ransomware Response Lab 💀</h1>
+
+<h2>Ransom Note</h2>
+
+<pre>{{ note }}</pre>
+
+<form method="POST">
+
+<p>1. What should be the first response step?</p>
+<input type="text" name="q1">
+
+<p>2. Which ransomware family is mentioned?</p>
+<input type="text" name="q2">
+
+<p>3. What was the infection vector?</p>
+<input type="text" name="q3">
+
+<p>4. What is the recovery method?</p>
+<input type="text" name="q4">
+
+<br>
+
+<button type="submit">Submit Answers</button>
+
+</form>
+
+<div class="result-box">
+
+<h2>Results</h2>
+
+{% for result in results %}
+<p>{{ result }}</p>
+{% endfor %}
+
+<h2 class="flag">{{ final_flag }}</h2>
+
+</div>
+
+<br>
+
+<button onclick="showHint()">Hint</button>
+
+<p id="hint"></p>
+
+<script>
+
+function showHint() {
+
+document.getElementById("hint").innerHTML =
+"Hint: Think about isolation, LockBit, phishing email, and backups.";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>USB Drop Attack Lab</title>
+
+<style>
+
+body{
+background:black;
+color:#00ff99;
+font-family:Consolas;
+padding:30px;
+}
+
+h1{
+text-align:center;
+color:#00ffcc;
+text-shadow:0 0 20px #00ffcc;
+}
+
+pre{
+background:#111;
+padding:20px;
+border:1px solid #00ff99;
+border-radius:10px;
+}
+
+input{
+width:320px;
+padding:10px;
+margin-bottom:15px;
+background:black;
+color:#00ff99;
+border:1px solid #00ff99;
+}
+
+button{
+padding:10px 20px;
+background:black;
+color:#00ff99;
+border:1px solid #00ff99;
+cursor:pointer;
+}
+
+button:hover{
+background:#00ff99;
+color:black;
+}
+
+.flag{
+color:yellow;
+font-size:30px;
+}
+
+#usb{
+font-size:80px;
+text-align:center;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.2);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🔌 USB Drop Attack Investigation</h1>
+
+<div id="usb">
+💾
+</div>
+
+<pre>{{ usb_log }}</pre>
+
+<form method="POST">
+
+<p>1. Which event IDs are relevant?</p>
+<input type="text" name="q1">
+
+<p>2. Which user was logged in?</p>
+<input type="text" name="q2">
+
+<p>3. Is payload.exe malicious?</p>
+<input type="text" name="q3">
+
+<p>4. What containment action should be taken?</p>
+<input type="text" name="q4">
+
+<p>5. What long-term prevention should be used?</p>
+<input type="text" name="q5">
+
+<br>
+
+<button type="submit">
+Submit Answers
+</button>
+
+</form>
+
+{% for result in results %}
+<p>{{ result }}</p>
+{% endfor %}
+
+<h2 class="flag">{{ final_flag }}</h2>
+
+<button onclick="showHint()">Hint</button>
+
+<p id="hint"></p>
+
+<script>
+
+function showHint(){
+
+document.getElementById("hint").innerHTML =
+"Look for event IDs, username, payload.exe behavior and prevention.";
+
+}
+
+</script>
+
+</body>
+</html>

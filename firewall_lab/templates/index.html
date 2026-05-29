@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Firewall Investigation Lab</title>
+
+<style>
+
+body{
+background:black;
+color:#00ff99;
+font-family:Consolas;
+padding:30px;
+}
+
+h1{
+text-align:center;
+color:#00ffcc;
+text-shadow:0 0 20px #00ffcc;
+}
+
+pre{
+background:#111;
+padding:20px;
+border:1px solid #00ff99;
+border-radius:10px;
+}
+
+input{
+width:350px;
+padding:10px;
+margin-bottom:15px;
+background:black;
+color:#00ff99;
+border:1px solid #00ff99;
+}
+
+button{
+padding:10px 20px;
+background:black;
+color:#00ff99;
+border:1px solid #00ff99;
+cursor:pointer;
+}
+
+button:hover{
+background:#00ff99;
+color:black;
+}
+
+.flag{
+color:yellow;
+font-size:30px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:0;
+}
+}
+
+.firewall{
+font-size:70px;
+text-align:center;
+margin:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🔥 Firewall Rule Investigation</h1>
+
+<div class="firewall">
+🛡️
+</div>
+
+<pre>{{ alert }}</pre>
+
+<form method="POST">
+
+<p>1. Which account made the change?</p>
+<input type="text" name="q1">
+
+<p>2. Is the account compromised?</p>
+<input type="text" name="q2">
+
+<p>3. Was the firewall rule used?</p>
+<input type="text" name="q3">
+
+<p>4. What containment action is required?</p>
+<input type="text" name="q4">
+
+<p>5. What long-term action should be taken?</p>
+<input type="text" name="q5">
+
+<br>
+
+<button type="submit">Submit Answers</button>
+
+</form>
+
+{% for result in results %}
+<p>{{ result }}</p>
+{% endfor %}
+
+<h2 class="flag">{{ final_flag }}</h2>
+
+<button onclick="showHint()">Hint</button>
+
+<p id="hint"></p>
+
+<script>
+
+function showHint(){
+
+document.getElementById("hint").innerHTML =
+"Look for the admin account, suspicious usage, containment and credential rotation.";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Drive-By Download Lab</title>
+
+<style>
+
+body{
+background:black;
+color:#00ff99;
+font-family:Consolas;
+padding:30px;
+}
+
+h1{
+text-align:center;
+color:#00ffcc;
+text-shadow:0 0 20px #00ffcc;
+}
+
+pre{
+background:#111;
+padding:20px;
+border:1px solid #00ff99;
+border-radius:10px;
+}
+
+input{
+width:350px;
+padding:10px;
+margin-bottom:15px;
+background:black;
+color:#00ff99;
+border:1px solid #00ff99;
+}
+
+button{
+padding:10px 20px;
+background:black;
+color:#00ff99;
+border:1px solid #00ff99;
+cursor:pointer;
+}
+
+button:hover{
+background:#00ff99;
+color:black;
+}
+
+.flag{
+color:yellow;
+font-size:30px;
+}
+
+.process-tree{
+font-size:22px;
+text-align:center;
+margin:20px;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.05);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🌐 Drive-By Download Investigation</h1>
+
+<div class="process-tree">
+chrome.exe
+<br>
+⬇
+<br>
+powershell.exe
+</div>
+
+<pre>{{ incident }}</pre>
+
+<form method="POST">
+
+<p>1. Identify suspicious parent-child process:</p>
+<input type="text" name="q1">
+
+<p>2. Which malicious IP was contacted?</p>
+<input type="text" name="q2">
+
+<p>3. What is the downloaded file hash?</p>
+<input type="text" name="q3">
+
+<p>4. What persistence mechanism was created?</p>
+<input type="text" name="q4">
+
+<p>5. Which domain should be blocked?</p>
+<input type="text" name="q5">
+
+<br>
+
+<button type="submit">Submit Answers</button>
+
+</form>
+
+{% for result in results %}
+<p>{{ result }}</p>
+{% endfor %}
+
+<h2 class="flag">{{ final_flag }}</h2>
+
+<button onclick="showHint()">Hint</button>
+
+<p id="hint"></p>
+
+<script>
+
+function showHint(){
+
+document.getElementById("hint").innerHTML =
+"Look at the process tree, malicious IP, hash, persistence, and domain.";
+
+}
+
+</script>
+
+</body>
+</html>

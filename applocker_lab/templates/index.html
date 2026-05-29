@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AppLocker Bypass Lab</title>
+
+<style>
+
+body{
+background:black;
+color:#00ff99;
+font-family:Consolas;
+padding:30px;
+}
+
+h1{
+text-align:center;
+color:#00ffcc;
+text-shadow:0 0 20px #00ffcc;
+}
+
+pre{
+background:#111;
+padding:20px;
+border:1px solid #00ff99;
+border-radius:10px;
+box-shadow:0 0 15px #00ff99;
+}
+
+input{
+width:320px;
+padding:10px;
+margin-bottom:15px;
+background:black;
+color:#00ff99;
+border:1px solid #00ff99;
+}
+
+button{
+padding:10px 20px;
+background:black;
+color:#00ff99;
+border:1px solid #00ff99;
+cursor:pointer;
+}
+
+button:hover{
+background:#00ff99;
+color:black;
+}
+
+.flag{
+color:yellow;
+font-size:30px;
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:0;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚨 AppLocker Bypass Investigation</h1>
+
+<pre>{{ incident }}</pre>
+
+<form method="POST">
+
+<p>1. Which LOLBin was used?</p>
+<input type="text" name="q1">
+
+<p>2. Which HTA file was executed?</p>
+<input type="text" name="q2">
+
+<p>3. Why did AppLocker fail?</p>
+<input type="text" name="q3">
+
+<p>4. What detection method should be used?</p>
+<input type="text" name="q4">
+
+<p>5. What mitigation should be applied?</p>
+<input type="text" name="q5">
+
+<br>
+
+<button type="submit">
+Submit Answers
+</button>
+
+</form>
+
+{% for result in results %}
+<p>{{ result }}</p>
+{% endfor %}
+
+<h2 class="flag">{{ final_flag }}</h2>
+
+<button onclick="showHint()">
+Hint
+</button>
+
+<p id="hint"></p>
+
+<script>
+
+function showHint(){
+
+document.getElementById("hint").innerHTML =
+"Look at mshta.exe, payload.hta, detection and mitigation.";
+
+}
+
+</script>
+
+</body>
+</html>
